@@ -32,5 +32,43 @@
 #endregion
 
 #region Question 3
-//Q3.
+//Q3.User Story: You are building a simple Smart Delivery Management System for a delivery company. The system
+//man - ages shipment data, delivery addresses, prices, and shipment searching. Build it as a Console Application that
+//reads data from the user and prints shipment information.
+
+//1. Create a DeliveryAddress struct with:
+//• City of type string.
+//• Street of type string.
+//• BuildingNumber of type int.
+//• A constructor that initializes all fields.
+//• A GetFullAddress() method that returns the complete address as one string.
+//Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
+//the original did not change.
+
+DeliveryAddress address = new DeliveryAddress("minya", "samlute", 123);
+
+DeliveryAddress address2 = address; 
+address2.City = "cairo";
+
+Console.WriteLine(address.City);
+Console.WriteLine(address2.City);
+
+
+public struct DeliveryAddress
+{
+    public string City;
+    public string Street;
+    public int BuildingNumber;
+    public DeliveryAddress(string city, string street, int buildingNumber)
+    {
+        City = city;
+        Street = street;
+        BuildingNumber = buildingNumber;
+    }
+
+    public string GetFullAddress()
+    {
+        return $"{BuildingNumber} {Street}, {City}";
+    }
+}
 #endregion
