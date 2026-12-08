@@ -4,6 +4,72 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 Console.WriteLine("El Gazar..");
 
+#region 6. In Main
+
+    //a) a. Create a DeliveryCenter.
+DeliveryCenter deliveryCenter = new DeliveryCenter();
+
+//b) b. Read data for three shipments from the user.
+//c) c. Create each Shipment and add it to the DeliveryCenter.
+
+for(int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Enter data for shipment {0}", i + 1);
+    Console.Write("Tracking Code: ");
+    string trackingCode = Console.ReadLine();
+    Console.Write("Description: ");
+    string description = Console.ReadLine();
+    Console.Write("Weight: ");
+    double weight = double.Parse(Console.ReadLine());
+    Console.Write("Delivery Fee: ");
+    decimal deliveryFee = decimal.Parse(Console.ReadLine());
+    Console.Write("City: ");
+    string city = Console.ReadLine();
+    Console.Write("Street: ");
+    string street = Console.ReadLine();
+    Console.Write("Building Number: ");
+    int buildingNumber = int.Parse(Console.ReadLine());
+
+    DeliveryAddress destination = new DeliveryAddress(city, street, buildingNumber);
+    Shipment shipment = new Shipment(trackingCode, description, weight, deliveryFee, destination);
+    deliveryCenter.AddShipment(shipment);
+    Console.WriteLine("shipment added successfully");
+}
+//d) d. Print the three shipments using the integer indexer.
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Shipment {0}:", i + 1);
+    deliveryCenter[i].PrintShipment();
+    Console.WriteLine();
+}
+//--------------------------------
+//e) e.Ask the user to enter a tracking code.
+//f) f. Search for the shipment using the string indexer.
+//g) g. Print the shipment if found; otherwise print:Shipment not found.
+
+Console.WriteLine("Enter tracking code to search:");
+string searchTrackingCode = Console.ReadLine();
+if (deliveryCenter[searchTrackingCode].TrackingCode != null)
+{
+   shipments[0] = deliveryCenter[searchTrackingCode];
+    shipments[0].PrintShipment();
+}
+else
+{
+    Console.WriteLine("Shipment not found.");
+}
+//--------------------------------
+//h) Demonstrate the DeliveryAddress struct copy behavior.
+
+DeliveryAddress address = new DeliveryAddress("minya", "samlute", 123);
+DeliveryAddress address2 = address;
+address2.City = "cairo";
+
+Console.WriteLine(address.City);
+Console.WriteLine(address2.City);
+
+#endregion
+
 #region Question 1
 
 //Q1.
@@ -72,21 +138,21 @@ Console.WriteLine("El Gazar..");
 
 public struct Shipment
 {
-    public Shipment(string trackingCode1)
+    public Shipment(string trackingCode)
     {
-        this.trackingCode = trackingCode1;
+        this.trackingCode = trackingCode;
         this.description = "Unknown";
         this.weight = 1;
         this.deliveryFee = 50;
         this.Destination = new DeliveryAddress();
     }
-    public Shipment(string trackingCode1, string description1, double weight1, decimal deliveryFee1, DeliveryAddress destination1)
+    public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
     {
-        this.trackingCode = trackingCode1;
-        this.description = description1;
-        this.weight = weight1;
-        this.deliveryFee = deliveryFee1;
-        this.Destination = destination1;
+        this.trackingCode = trackingCode;
+        this.description = description;
+        this.weight = weight;
+        this.deliveryFee = deliveryFee;
+        this.Destination = destination;
     }
     private string trackingCode;
     private string description;
@@ -154,10 +220,10 @@ public struct Shipment
     }
     public void PrintShipment()
     {
-        Console.WriteLine($"Tracking Code: {TrackingCode}");
-        Console.WriteLine($"Description: {Description}");
-        Console.WriteLine($"Weight: {Weight} kg");
-        Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+        Console.WriteLine($"Tracking Code: {trackingCode}");
+        Console.WriteLine($"Description: {description}");
+        Console.WriteLine($"Weight: {weight} kg");
+        Console.WriteLine($"Delivery Fee: {deliveryFee}");
         Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         Console.WriteLine($"Estimated Cost: {EstimatedCost}");
     }
@@ -183,8 +249,6 @@ public struct DeliveryAddress
 #endregion
 
 #region DeliveryCenter struct
-
-//● Allows replacing a shipment.
 
 
 public struct DeliveryCenter
@@ -261,3 +325,4 @@ public struct DeliveryCenter
     }
 }
 #endregion
+
