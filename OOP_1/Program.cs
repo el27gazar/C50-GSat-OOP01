@@ -1,4 +1,6 @@
-﻿Console.WriteLine("El Gazar..");
+﻿using System.Diagnostics.Metrics;
+
+Console.WriteLine("El Gazar..");
 
 #region Question 1
 
@@ -45,15 +47,79 @@
 //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
 //the original did not change.
 
-DeliveryAddress address = new DeliveryAddress("minya", "samlute", 123);
+//DeliveryAddress address = new DeliveryAddress("minya", "samlute", 123);
 
-DeliveryAddress address2 = address; 
-address2.City = "cairo";
+//DeliveryAddress address2 = address; 
+//address2.City = "cairo";
 
-Console.WriteLine(address.City);
-Console.WriteLine(address2.City);
+//Console.WriteLine(address.City);
+//Console.WriteLine(address2.City);
 
 
+//------------------------------------------=-----------------------
+
+//● If an invalid value is assigned, keep the previous valid value.??
+
+
+public struct Shipment
+{
+    private string trackingCode;
+    private string description;
+    private double weight;
+    private decimal deliveryFee;
+    public DeliveryAddress Destination { get; set; }
+
+    public string TrackingCode
+    {
+        get { return trackingCode; }
+       private set
+        {
+            if(!string.IsNullOrWhiteSpace(trackingCode))
+            {
+                trackingCode = value;
+            }
+            
+        }
+    }
+    public string Description
+    {
+        get { return description; }
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                description = value;
+            }
+        }
+    }
+    public double Weight
+    {
+        get { return weight; }
+        set
+        {
+            if (value > 0)
+            {
+                weight = value;
+            }
+        }
+    }
+    public decimal DeliveryFee
+    {
+        get { return deliveryFee; }
+        private set
+        {
+            if (value > 0)
+            {
+                deliveryFee = value;
+            }
+        }
+    }
+
+    public double EstimatedCost
+    {
+        get { return (double)DeliveryFee + (Weight * 5); }
+    }
+}
 public struct DeliveryAddress
 {
     public string City;
@@ -71,4 +137,5 @@ public struct DeliveryAddress
         return $"{BuildingNumber} {Street}, {City}";
     }
 }
+
 #endregion
