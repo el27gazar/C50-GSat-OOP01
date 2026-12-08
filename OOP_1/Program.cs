@@ -1,4 +1,6 @@
 ﻿using System.Diagnostics.Metrics;
+using System.Reflection.PortableExecutable;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 Console.WriteLine("El Gazar..");
 
@@ -178,4 +180,84 @@ public struct DeliveryAddress
     }
 }
 
+#endregion
+
+#region DeliveryCenter struct
+
+//● Allows replacing a shipment.
+
+
+public struct DeliveryCenter
+{
+    // عشان يروح الايرور
+    public DeliveryCenter()
+    {
+        
+    }
+
+    private Shipment[] shipments = new Shipment[10];
+    
+    public Shipment this[int index]
+    {
+        get
+        {
+            if (index >= 0 && index < shipments.Length)
+            {
+                return shipments[index];
+            }
+            else
+            {
+                return default;
+            }
+        }
+        set
+        {
+            if (index >= 0 && index < shipments.Length)
+            {
+                shipments[index] = value;
+            }
+        }
+    }
+
+    public Shipment this[string trackingCode]
+    {
+        get
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i].TrackingCode == trackingCode)
+                {
+                    return shipments[i];
+                }
+            }
+            return default;
+        }
+    }
+
+    public bool AddShipment(Shipment shipment) { 
+        for (int i=0; i < shipments.Length; i++)
+        {
+            if (shipments[i].TrackingCode==null)
+            {
+                shipments[i] = shipment;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //● Allows replacing a shipment.
+  public bool ReplaceShipment(string trackingCode, Shipment newShipment)
+    {
+        for (int i = 0; i < shipments.Length; i++)
+        {
+            if (shipments[i].TrackingCode == trackingCode)
+            {
+                shipments[i] = newShipment;
+                return true;
+            }
+        }
+        return false;
+    }
+}
 #endregion
