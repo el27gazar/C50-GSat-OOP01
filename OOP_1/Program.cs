@@ -63,6 +63,10 @@ Console.WriteLine("El Gazar..");
 //default destination.
 //• The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
 //• Each constructor must initialize the object with valid data.
+//---------------------------------------------------------
+//3.Add the following methods to Shipment:
+//• UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0.
+//• PrintShipment(): prints all shipment information, including the estimated cost.
 
 public struct Shipment
 {
@@ -137,6 +141,23 @@ public struct Shipment
     public double EstimatedCost
     {
         get { return (double)DeliveryFee + (Weight * 5); }
+    }
+
+    public void UpdateDeliveryFee(decimal newFee)
+    {
+        if (newFee > 0)
+        {
+            DeliveryFee = newFee;
+        }
+    }
+    public void PrintShipment()
+    {
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight} kg");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost}");
     }
 }
 public struct DeliveryAddress
