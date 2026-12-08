@@ -57,12 +57,31 @@ Console.WriteLine("El Gazar..");
 
 
 //------------------------------------------=-----------------------
-
-//● If an invalid value is assigned, keep the previous valid value.??
-
+//2.Add constructor overloading to Shipment:
+//• The first constructor receives only trackingCode.
+//• The first constructor uses default values: Description = "Unknown", Weight = 1, DeliveryFee = 50, and a
+//default destination.
+//• The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
+//• Each constructor must initialize the object with valid data.
 
 public struct Shipment
 {
+    public Shipment(string trackingCode1)
+    {
+        this.trackingCode = trackingCode1;
+        this.description = "Unknown";
+        this.weight = 1;
+        this.deliveryFee = 50;
+        this.Destination = new DeliveryAddress();
+    }
+    public Shipment(string trackingCode1, string description1, double weight1, decimal deliveryFee1, DeliveryAddress destination1)
+    {
+        this.trackingCode = trackingCode1;
+        this.description = description1;
+        this.weight = weight1;
+        this.deliveryFee = deliveryFee1;
+        this.Destination = destination1;
+    }
     private string trackingCode;
     private string description;
     private double weight;
